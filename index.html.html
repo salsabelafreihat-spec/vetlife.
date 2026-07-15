@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="عيادة الحياة البيطرية - أفضل رعاية صحية لحيوانك الأليف. خدمات طبية، تطعيمات، جراحة، وطوارئ 24 ساعة.">
+    <title>عيادة الحياة البيطرية | رعاية متكاملة لحيوانك الأليف</title>
+    
+    <!-- Google Fonts: Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Light Theme Colors (Nature Inspired) */
+            --primary-color: #2ECC71;      /* Green */
+            --primary-dark: #27ae60;
+            --secondary-color: #3498DB;    /* Blue */
+            --bg-color: #f4f7f6;
+            --surface-color: rgba(255, 255, 255, 0.85);
+            --text-color: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-color: rgba(0, 0, 0, 0.05);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Colors */
+            --primary-color: #2ECC71;
+            --primary-dark: #27ae60;
+            --secondary-color: #3498DB;
+            --bg-color: #0f172a;
+            --surface-color: rgba(30, 41, 59, 0.85);
+            --text-color: #f8fafc;
+            --text-light: #cbd5e1;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --glass-bg: rgba(30, 41, 59, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* ==================== Custom Scrollbar & Progress ==================== */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+
+        /* ==================== Loading Screen ==================== */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+        .paw-loader {
+            font-size: 3rem;
+            color: var(--primary-color);
+            animation: pulse-paw 1s infinite alternate;
+        }
+        @keyframes pulse-paw {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* ==================== Floating Buttons ==================== */
+        .floating-btn {
+            position: fixed;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 900;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .floating-btn:hover { transform: translateY(-5px); }
+        .whatsapp-btn { right: 20px; background-color: #25D366; }
+        .call-btn { right: 80px; background-color: var(--secondary-color); }
+        .back-to-top { left: 20px; background-color: var(--primary-color); opacity: 0; visibility: hidden; }
+        .back-to-top.active { opacity: 1; visibility: visible; }
+
+        /* ==================== Glassmorphism Reusable Classes ==================== */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: 15px;
+        }
+
+        /* ==================== Navbar ==================== */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            padding: 15px 5%;
+            transition: all 0.3s ease;
+        }
+        header.scrolled {
+            padding: 10px 5%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            box-shadow: var(--glass-shadow);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--secondary-color); }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav-links li a {
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        .nav-links li a:hover::after, .nav-links li a.active::after { width: 100%; }
+        .nav-links li a:hover { color: var(--primary-color); }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .theme-toggle:hover { transform: rotate(30deg); }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        /* ==================== Hero Section (Parallax) ==================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            padding: 0 5%;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            outline: none;
+            z-index: 1;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+        
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+
+        /* ==================== Sections Layout ==================== */
+        section { padding: 100px 5%; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 50px; height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* ==================== Services Section ==================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: right;
+        }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-card:hover::before { transform: scaleX(1); }
+        
+        .service-icon {
+            width: 80px; height: 80px;
+            margin: 0 auto 20px;
+            background: var(--bg-color);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        .service-card:hover .service-icon {
+            background: var(--secondary-color);
+            color: white;
+            transform: rotateY(360deg);
+        }
+        .service-card h3 { margin-bottom: 15px; font-size: 1.4rem; }
+        .service-card p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* ==================== Pricing Section ==================== */
+        .pricing-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .pricing-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        .pricing-item:hover { transform: scale(1.02); border-left: 4px solid var(--primary-color); }
+        .price-title { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+        .price-title i { color: var(--primary-color); }
+        .price-value { font-weight: 800; color: var(--secondary-color); font-size: 1.2rem; }
+
+        /* ==================== Doctors Section ==================== */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .doctor-card {
+            text-align: center;
+            padding: 20px;
+            transition: all 0.4s ease;
+        }
+        .doctor-card:hover { transform: translateY(-10px); }
+        .doc-img-wrapper {
+            width: 150px; height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--glass-border);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .doc-img-wrapper img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .doctor-card:hover .doc-img-wrapper img { transform: scale(1.1); }
+        .doc-name { font-size: 1.3rem; margin-bottom: 5px; color: var(--primary-color); }
+        .doc-spec { color: var(--secondary-color); font-weight: 600; margin-bottom: 5px; }
+        .doc-exp { font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px; }
+        .doc-social a {
+            display: inline-flex; justify-content: center; align-items: center;
+            width: 35px; height: 35px; border-radius: 50%;
+            background: var(--bg-color); color: var(--text-color);
+            margin: 0 5px; transition: all 0.3s;
+        }
+        .doc-social a:hover { background: var(--primary-color); color: white; }
+
+        /* ==================== Gallery Section ==================== */
+        .gallery-filters {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px;
+        }
+        .filter-btn {
+            padding: 8px 20px; border: none; border-radius: 20px;
+            background: var(--glass-bg); color: var(--text-color);
+            font-weight: 600; cursor: pointer; transition: all 0.3s;
+            border: 1px solid var(--glass-border);
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary-color); color: white; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative; border-radius: 10px; overflow: hidden;
+            cursor: pointer; height: 250px;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(46, 204, 113, 0.8);
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .gallery-overlay i { color: white; font-size: 2rem; transform: translateY(20px); transition: transform 0.3s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item:hover .gallery-overlay i { transform: translateY(0); }
+        
+        /* Lightbox */
+        #lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 2000;
+            display: none; justify-content: center; align-items: center;
+        }
+        #lightbox.active { display: flex; }
+        #lightbox img { max-width: 90%; max-height: 90%; border-radius: 5px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        .lightbox-close {
+            position: absolute; top: 20px; right: 30px;
+            color: white; font-size: 2.5rem; cursor: pointer; transition: color 0.3s;
+        }
+        .lightbox-close:hover { color: var(--primary-color); }
+
+        /* ==================== Statistics (Parallax) ==================== */
+        .stats-section {
+            background-image: url('https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed; background-position: center; background-size: cover;
+            position: relative; color: white;
+        }
+        .stats-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(52, 152, 219, 0.85); /* Secondary color overlay */
+        }
+        .stats-grid {
+            position: relative; z-index: 1;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px; text-align: center;
+        }
+        .stat-item i { font-size: 3rem; margin-bottom: 15px; }
+        .stat-number { font-size: 3.5rem; font-weight: 800; margin-bottom: 5px; display: block; }
+        .stat-text { font-size: 1.2rem; font-weight: 600; }
+
+        /* ==================== Testimonials Slider ==================== */
+        .testimonials-container {
+            overflow: hidden; max-width: 800px; margin: 0 auto; position: relative;
+        }
+        .testimonials-track {
+            display: flex; transition: transform 0.5s ease-in-out;
+        }
+        .testimonial-slide {
+            min-width: 100%; padding: 20px; text-align: center;
+        }
+        .client-img {
+            width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 15px; object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+        .stars { color: #f1c40f; margin-bottom: 15px; }
+        .client-text { font-size: 1.1rem; font-style: italic; margin-bottom: 15px; color: var(--text-light); }
+        .client-name { font-weight: 700; color: var(--secondary-color); }
+        .slider-dots { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border-color); cursor: pointer; transition: 0.3s; }
+        .dot.active { background: var(--primary-color); transform: scale(1.2); }
+
+        /* ==================== Booking Form ==================== */
+        .booking-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .booking-img { border-radius: 15px; overflow: hidden; box-shadow: var(--glass-shadow); }
+        .form-group { margin-bottom: 20px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-control {
+            width: 100%; padding: 12px 15px; border-radius: 8px;
+            background: var(--bg-color); border: 1px solid var(--border-color);
+            color: var(--text-color); font-size: 1rem; transition: border 0.3s; outline: none;
+        }
+        .form-control:focus { border-color: var(--primary-color); box-shadow: 0 0 5px rgba(46, 204, 113, 0.3); }
+        .booking-form button { width: 100%; margin-top: 10px; }
+
+        /* ==================== Map ==================== */
+        .map-section { padding: 0; height: 400px; width: 100%; }
+        .map-section iframe { width: 100%; height: 100%; border: none; filter: grayscale(20%); }
+
+        /* ==================== Footer ==================== */
+        footer {
+            background-color: #1a1a2e; color: #fff; padding: 60px 5% 20px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;
+        }
+        .footer-col h3 { color: var(--primary-color); margin-bottom: 20px; font-size: 1.4rem; }
+        .footer-col p, .footer-col li { color: #a0a0b0; margin-bottom: 10px; }
+        .footer-col ul li a { transition: color 0.3s; }
+        .footer-col ul li a:hover { color: var(--primary-color); padding-right: 5px; }
+        .footer-social { display: flex; gap: 15px; margin-top: 20px; }
+        .footer-social a {
+            width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1);
+            display: flex; justify-content: center; align-items: center; transition: all 0.3s;
+        }
+        .footer-social a:hover { background: var(--primary-color); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #a0a0b0; }
+
+        /* ==================== Scroll Animations (Intersection Observer) ==================== */
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { transform: translateX(-50px); }
+        .reveal-right { transform: translateX(50px); }
+
+        /* ==================== Media Queries ==================== */
+        @media (max-width: 992px) {
+            .booking-wrap { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 250px; height: 100vh;
+                background: var(--glass-bg); backdrop-filter: blur(20px);
+                flex-direction: column; justify-content: center;
+                transition: right 0.4s ease; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { right: 0; }
+            .menu-toggle { display: block; z-index: 1001; }
+            .theme-toggle { margin-right: 20px; }
+            .hero h1 { font-size: 2.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <i class="fa-solid fa-paw paw-loader"></i>
+        <h2 style="margin-top: 15px; color: var(--primary-color);">جاري التحميل...</h2>
+    </div>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/1234567890" target="_blank" class="floating-btn whatsapp-btn" title="تواصل عبر واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="tel:+1234567890" class="floating-btn call-btn" title="اتصال مباشر"><i class="fa-solid fa-phone"></i></a>
+    <a href="#" class="floating-btn back-to-top" id="backToTop" title="العودة للأعلى"><i class="fa-solid fa-chevron-up"></i></a>
+
+    <!-- Navbar -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-staff-snake"></i> عيادة الحياة
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#pricing">الأسعار</a></li>
+                <li><a href="#doctors">الأطباء</a></li>
+                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#testimonials">الآراء</a></li>
+                <li><a href="#booking">احجز موعد</a></li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <button class="theme-toggle" id="themeToggle" title="تغيير المظهر">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <h1>عيادة الحياة البيطرية</h1>
+            <p>نقدم أفضل رعاية طبية متكاملة لحيوانك الأليف بأحدث التقنيات وأفضل الكوادر الطبية لضمان صحة وسعادة أصدقائك الصغار.</p>
+            <div class="btn-group">
+                <button class="btn btn-primary ripple-btn" onclick="document.getElementById('booking').scrollIntoView();">احجز موعد الآن</button>
+                <button class="btn btn-secondary ripple-btn" onclick="document.getElementById('footer').scrollIntoView();">اتصل بنا</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="container">
+        <div class="section-title reveal">
+            <h2>خدماتنا الطبية</h2>
+        </div>
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card glass-panel reveal">
+                <div class="service-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                <h3>الكشف البيطري</h3>
+                <p>فحص شامل ودقيق باستخدام أحدث الأجهزة لتشخيص حالة حيوانك الأليف.</p>
+            </div>
+            <!-- Service 2 -->
+            <div class="service-card glass-panel reveal" style="transition-delay: 0.1s;">
+                <div class="service-icon"><i class="fa-solid fa-syringe"></i></div>
+                <h3>التطعيمات والتحصين</h3>
+                <p>برامج تطعيم متكاملة للوقاية من الأمراض الفيروسية والبكتيرية الشائعة.</p>
+            </div>
+            <!-- Service 3 -->
+            <div class="service-card glass-panel reveal" style="transition-delay: 0.2s;">
+                <div class="service-icon"><i class="fa-solid fa-scissors"></i></div>
+                <h3>العمليات الجراحية</h3>
+                <p>غرف عمليات معقمة ومجهزة لإجراء العمليات الجراحية والتعقيم بأمان.</p>
+            </div>
+            <!-- Service 4 -->
+            <div class="service-card glass-panel reveal" style="transition-delay: 0.3s;">
+                <div class="service-icon"><i class="fa-solid fa-x-ray"></i></div>
+                <h3>الأشعة والسونار</h3>
+                <p>تصوير إشعاعي وموجات فوق صوتية دقيقة لتشخيص الحالات الباطنية والعظام.</p>
+            </div>
+            <!-- Service 5 -->
+            <div class="service-card glass-panel reveal">
+                <div class="service-icon"><i class="fa-solid fa-microscope"></i></div>
+                <h3>المختبر والتحاليل</h3>
+                <p>مختبر متكامل لعمل فحوصات الدم والطفيليات وتقديم نتائج سريعة.</p>
+            </div>
+            <!-- Service 6 -->
+            <div class="service-card glass-panel reveal" style="transition-delay: 0.1s;">
+                <div class="service-icon"><i class="fa-solid fa-tooth"></i></div>
+                <h3>العناية بالأسنان</h3>
+                <p>تنظيف الجير وعلاج التهابات اللثة وخلع الأسنان التالفة بالليزر.</p>
+            </div>
+            <!-- Service 7 -->
+            <div class="service-card glass-panel reveal" style="transition-delay: 0.2s;">
+                <div class="service-icon"><i class="fa-solid fa-dove"></i></div>
+                <h3>علاج الطيور</h3>
+                <p>رعاية متخصصة للطيور بكافة أنواعها وعلاج أمراض الريش والجهاز التنفسي.</p>
+            </div>
+            <!-- Service 8 -->
+            <div class="service-card glass-panel reveal" style="transition-delay: 0.3s;">
+                <div class="service-icon"><i class="fa-solid fa-horse"></i></div>
+                <h3>علاج الخيول</h3>
+                <p>وحدة خاصة للعناية بالخيول وفحص العرج ومتابعة الحمل والولادة.</p>
+            </div>
+            <!-- Service 9 -->
+            <div class="service-card glass-panel reveal">
+                <div class="service-icon"><i class="fa-solid fa-house-chimney-medical"></i></div>
+                <h3>الاستشارات المنزلية</h3>
+                <p>خدمة الزيارات المنزلية للحالات التي يصعب نقلها للعيادة.</p>
+            </div>
+            <!-- Service 10 -->
+            <div class="service-card glass-panel reveal" style="transition-delay: 0.1s;">
+                <div class="service-icon"><i class="fa-solid fa-truck-medical"></i></div>
+                <h3>طوارئ 24 ساعة</h3>
+                <p>فريق طبي جاهز للتعامل مع جميع الحالات الحرجة على مدار الساعة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" style="background-color: var(--border-color);">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>قائمة الأسعار</h2>
+                <p style="margin-top: 10px; color: var(--text-light);">أسعار شفافة لخدماتنا المميزة (الأسعار بالدينار الأردني JOD)</p>
+            </div>
+            <div class="pricing-container glass-panel" style="padding: 30px;">
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> الكشف العام</div>
+                    <div class="price-value">15 د.أ</div>
+                </div>
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> التطعيم الأساسي</div>
+                    <div class="price-value">20 د.أ</div>
+                </div>
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> تنظيف الأسنان بالليزر</div>
+                    <div class="price-value">35 د.أ</div>
+                </div>
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> صورة الأشعة (X-Ray)</div>
+                    <div class="price-value">30 د.أ</div>
+                </div>
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> فحص الدم الشامل CBC</div>
+                    <div class="price-value">25 د.أ</div>
+                </div>
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> عملية تعقيم (قطط/كلاب)</div>
+                    <div class="price-value">120 د.أ</div>
+                </div>
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> عملية جراحية بسيطة</div>
+                    <div class="price-value">180 د.أ</div>
+                </div>
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> زيارة منزلية للطبيب</div>
+                    <div class="price-value">40 د.أ</div>
+                </div>
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> استقبال طوارئ (ليلي)</div>
+                    <div class="price-value">50 د.أ</div>
+                </div>
+                <div class="pricing-item glass-panel">
+                    <div class="price-title"><i class="fa-solid fa-check-circle"></i> استشارة إلكترونية (عن بعد)</div>
+                    <div class="price-value">10 د.أ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="container">
+        <div class="section-title reveal">
+            <h2>أطباؤنا الخبراء</h2>
+        </div>
+        <div class="doctors-grid">
+            <!-- Doctor 1 -->
+            <div class="doctor-card glass-panel reveal">
+                <div class="doc-img-wrapper">
+                    <!-- Placeholder images from Unsplash -->
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80" alt="د. أحمد جمال" loading="lazy">
+                </div>
+                <h3 class="doc-name">د. أحمد جمال</h3>
+                <p class="doc-spec">استشاري جراحة بيطرية</p>
+                <p class="doc-exp">خبرة 15 عاماً</p>
+                <div class="doc-social">
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <!-- Doctor 2 -->
+            <div class="doctor-card glass-panel reveal" style="transition-delay: 0.2s;">
+                <div class="doc-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80" alt="د. سارة محمود" loading="lazy">
+                </div>
+                <h3 class="doc-name">د. سارة محمود</h3>
+                <p class="doc-spec">أخصائية طب الطيور والحيوانات الصغيرة</p>
+                <p class="doc-exp">خبرة 8 سنوات</p>
+                <div class="doc-social">
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <!-- Doctor 3 -->
+            <div class="doctor-card glass-panel reveal" style="transition-delay: 0.4s;">
+                <div class="doc-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1594824436998-058a231d7856?auto=format&fit=crop&w=400&q=80" alt="د. عمر خالد" loading="lazy">
+                </div>
+                <h3 class="doc-name">د. عمر خالد</h3>
+                <p class="doc-spec">أخصائي طب الخيول والطوارئ</p>
+                <p class="doc-exp">خبرة 12 عاماً</p>
+                <div class="doc-social">
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" style="background-color: var(--border-color);">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>معرض الصور</h2>
+            </div>
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="dogs">كلاب</button>
+                <button class="filter-btn" data-filter="cats">قطط</button>
+                <button class="filter-btn" data-filter="birds">طيور</button>
+                <button class="filter-btn" data-filter="horses">خيول</button>
+            </div>
+            <div class="gallery-grid">
+                <!-- Gallery Items -->
+                <div class="gallery-item dogs"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80" alt="كلب" loading="lazy"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass"></i></div></div>
+                <div class="gallery-item cats"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="قطة" loading="lazy"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass"></i></div></div>
+                <div class="gallery-item birds"><img src="https://images.unsplash.com/photo-1458560871784-56d23406c091?auto=format&fit=crop&w=600&q=80" alt="طائر" loading="lazy"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass"></i></div></div>
+                <div class="gallery-item horses"><img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=600&q=80" alt="حصان" loading="lazy"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass"></i></div></div>
+                <div class="gallery-item cats"><img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=600&q=80" alt="قطة" loading="lazy"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass"></i></div></div>
+                <div class="gallery-item dogs"><img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80" alt="كلب" loading="lazy"><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass"></i></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="صورة مكبرة">
+    </div>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="stats-overlay"></div>
+        <div class="container stats-grid reveal">
+            <div class="stat-item">
+                <i class="fa-solid fa-paw"></i>
+                <span class="stat-number" data-target="5000">0</span>
+                <span class="stat-text">حيوان تم علاجه</span>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span class="stat-number" data-target="15">0</span>
+                <span class="stat-text">طبيب مختص</span>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-award"></i>
+                <span class="stat-number" data-target="12">0</span>
+                <span class="stat-text">سنة خبرة</span>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-face-smile"></i>
+                <span class="stat-number" data-target="98">0</span>
+                <span class="stat-text">% رضا العملاء</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="container">
+        <div class="section-title reveal">
+            <h2>آراء عملائنا</h2>
+        </div>
+        <div class="testimonials-container glass-panel reveal">
+            <div class="testimonials-track" id="testi-track">
+                <!-- Slide 1 -->
+                <div class="testimonial-slide">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="عميل" class="client-img" loading="lazy">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="client-text">"أفضل عيادة بيطرية تعاملت معها، الأطباء محترفون جداً وتم إنقاذ قطتي في حالة طوارئ ليلاً. شكراً لكم!"</p>
+                    <h4 class="client-name">محمد عبدالله</h4>
+                </div>
+                <!-- Slide 2 -->
+                <div class="testimonial-slide">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="عميلة" class="client-img" loading="lazy">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="client-text">"نظافة العيادة ممتازة، وأسعارهم واضحة ومعقولة مقارنة بالخدمة الراقية التي يقدمونها لكلبي."</p>
+                    <h4 class="client-name">رنا إبراهيم</h4>
+                </div>
+                <!-- Slide 3 -->
+                <div class="testimonial-slide">
+                    <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="عميل" class="client-img" loading="lazy">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="client-text">"تعامل راقي جداً وخبرة واضحة في علاج الخيول. تم تشخيص حالة حصاني بسرعة وتمت معالجته بنجاح."</p>
+                    <h4 class="client-name">يوسف طارق</h4>
+                </div>
+            </div>
+            <div class="slider-dots" id="slider-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="booking" style="background-color: var(--border-color);">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>احجز موعداً</h2>
+            </div>
+            <div class="booking-wrap">
+                <div class="booking-img reveal reveal-left">
+                    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=800&q=80" alt="كلب لطيف" loading="lazy">
+                </div>
+                <div class="booking-form glass-panel reveal reveal-right" style="padding: 30px;">
+                    <form id="appointmentForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="ownerName" placeholder="الاسم الكامل" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" class="form-control" id="phone" placeholder="رقم الهاتف" required pattern="[0-9]{9,14}">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="email" class="form-control" id="email" placeholder="البريد الإلكتروني" required>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control" id="animalType" required>
+                                    <option value="" disabled selected>نوع الحيوان</option>
+                                    <option value="dog">كلب</option>
+                                    <option value="cat">قطة</option>
+                                    <option value="bird">طائر</option>
+                                    <option value="horse">حصان</option>
+                                    <option value="other">آخر</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="number" class="form-control" id="animalAge" placeholder="عمر الحيوان (سنة)" required min="0" step="0.5">
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control" id="serviceType" required>
+                                    <option value="" disabled selected>الخدمة المطلوبة</option>
+                                    <option value="checkup">كشف عام</option>
+                                    <option value="vaccine">تطعيم</option>
+                                    <option value="surgery">عملية جراحية</option>
+                                    <option value="dental">أسنان</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="date" class="form-control" id="date" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="time" class="form-control" id="time" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" id="message" rows="4" placeholder="رسالة إضافية (اختياري)"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary ripple-btn">تأكيد الحجز</button>
+                        <div id="formMessage" style="margin-top: 15px; text-align: center; font-weight: bold; display: none;"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Maps -->
+    <section class="map-section" id="location">
+        <!-- Using a standard embed location for demonstration (Amman, Jordan) -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108269.83984918503!2d35.91899120618037!3d31.9566676114251!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151b5fb85d7981af%3A0x631c30c0f8dc65e8!2sAmman%2C%20Jordan!5e0!3m2!1sen!2s!4v1699999999999!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color: white; margin-bottom: 20px; font-size: 1.5rem;">
+                    <i class="fa-solid fa-staff-snake"></i> عيادة الحياة
+                </a>
+                <p>العيادة البيطرية الأولى في المنطقة، نقدم رعاية طبية شاملة ومتميزة لجميع أنواع الحيوانات الأليفة بأحدث التقنيات.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-snapchat"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#pricing">الأسعار</a></li>
+                    <li><a href="#doctors">الأطباء</a></li>
+                    <li><a href="#booking">احجز موعد</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>ساعات العمل</h3>
+                <ul>
+                    <li>السبت - الخميس: 9:00 ص - 10:00 م</li>
+                    <li>الجمعة: 2:00 م - 10:00 م</li>
+                    <li style="color: var(--primary-color); font-weight: bold; margin-top: 10px;">الطوارئ: 24 ساعة / 7 أيام</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>تواصل معنا</h3>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot" style="width:20px"></i> عمان، الأردن - شارع مكة</li>
+                    <li><i class="fa-solid fa-phone" style="width:20px"></i> <a href="tel:+962700000000">+962 7 0000 0000</a></li>
+                    <li><i class="fa-solid fa-envelope" style="width:20px"></i> info@lifevet.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 عيادة الحياة البيطرية. جميع الحقوق محفوظة. تصميم وتطوير احترافي.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript ES6 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Loading Screen
+            const loader = document.getElementById('loader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 500);
+                }, 800); // Artificial delay for effect
+            });
+
+            // 2. Dark/Light Mode Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+            const icon = themeToggle.querySelector('i');
+            
+            // Check LocalStorage
+            const savedTheme = localStorage.getItem('vet-theme') || 'light';
+            html.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('vet-theme', newTheme);
+                updateThemeIcon(newTheme);
+            });
+
+            function updateThemeIcon(theme) {
+                if(theme === 'dark') {
+                    icon.className = 'fa-solid fa-sun';
+                    icon.style.color = '#f1c40f'; // Yellow sun
+                } else {
+                    icon.className = 'fa-solid fa-moon';
+                    icon.style.color = 'var(--text-color)';
+                }
+            }
+
+            // 3. Navbar Sticky, Scroll Progress & Back to Top
+            const header = document.getElementById('header');
+            const scrollProgress = document.getElementById('scroll-progress');
+            const backToTopBtn = document.getElementById('backToTop');
+            const navLinksLi = document.querySelectorAll('.nav-links li a');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                const scrollPercent = (scrollTop / docHeight) * 100;
+                
+                // Progress bar
+                scrollProgress.style.width = scrollPercent + '%';
+
+                // Navbar sticky glass effect
+                if (scrollTop > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                // Back to top button visibility
+                if (scrollTop > 500) {
+                    backToTopBtn.classList.add('active');
+                } else {
+                    backToTopBtn.classList.remove('active');
+                }
+
+                // Active nav link on scroll
+                let current = '';
+                document.querySelectorAll('section').forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollTop >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinksLi.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href').includes(current)) {
+                        a.classList.add('active');
+                    }
+                });
+            });
+
+            // Back to top functionality
+            backToTopBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 4. Mobile Menu Toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const i = menuToggle.querySelector('i');
+                if(navLinks.classList.contains('active')) {
+                    i.className = 'fa-solid fa-xmark';
+                } else {
+                    i.className = 'fa-solid fa-bars';
+                }
+            });
+
+            // Close menu when clicking a link
+            navLinksLi.forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    menuToggle.querySelector('i').className = 'fa-solid fa-bars';
+                });
+            });
+
+            // 5. Scroll Reveal Animation (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 6. Statistics Counter Animation
+            const counters = document.querySelectorAll('.stat-number');
+            let hasCounted = false;
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                if(entries[0].isIntersecting && !hasCounted) {
+                    hasCounted = true;
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000; // 2 seconds
+                        const increment = target / (duration / 16); // 60fps
+                        
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += increment;
+                            if(current < target) {
+                                counter.innerText = Math.ceil(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.innerText = target + (target > 100 ? '+' : '%');
+                            }
+                        };
+                        updateCounter();
+                    });
+                }
+            }, { threshold: 0.5 });
+
+            const statsSection = document.querySelector('.stats-section');
+            if(statsSection) counterObserver.observe(statsSection);
+
+            // 7. Gallery Filter & Lightbox
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const closeBtn = document.querySelector('.lightbox-close');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Active class toggle
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Filter logic
+                    const filter = btn.getAttribute('data-filter');
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.classList.contains(filter)) {
+                            item.style.display = 'block';
+                            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => item.style.display = 'none', 300);
+                        }
+                    });
+                });
+            });
+
+            // Lightbox logic
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const imgSrc = item.querySelector('img').getAttribute('src');
+                    lightboxImg.setAttribute('src', imgSrc);
+                    lightbox.classList.add('active');
+                });
+            });
+
+            closeBtn.addEventListener('click', () => lightbox.classList.remove('active'));
+            lightbox.addEventListener('click', (e) => {
+                if(e.target === lightbox) lightbox.classList.remove('active');
+            });
+
+            // 8. Testimonials Slider
+            const track = document.getElementById('testi-track');
+            const dots = document.querySelectorAll('.dot');
+            let currentSlide = 0;
+            const slideCount = dots.length;
+            let slideInterval;
+
+            function goToSlide(index) {
+                track.style.transform = `translateX(${index * 100}%)`; // RTL direction (positive)
+                dots.forEach(d => d.classList.remove('active'));
+                dots[index].classList.add('active');
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                let next = (currentSlide + 1) % slideCount;
+                goToSlide(next);
+            }
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    goToSlide(index);
+                    resetInterval();
+                });
+            });
+
+            function startInterval() {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+            function resetInterval() {
+                clearInterval(slideInterval);
+                startInterval();
+            }
+            startInterval();
+
+            // 9. Booking Form Validation & Submission Simulation
+            const form = document.getElementById('appointmentForm');
+            const formMessage = document.getElementById('formMessage');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Simple HTML5 validation check
+                if (!form.checkValidity()) {
+                    formMessage.style.display = 'block';
+                    formMessage.style.color = '#e74c3c'; // Red
+                    formMessage.innerText = 'الرجاء تعبئة جميع الحقول المطلوبة بشكل صحيح.';
+                    return;
+                }
+
+                // Simulate API call / Success
+                const btn = form.querySelector('button');
+                const originalText = btn.innerText;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    form.reset();
+                    formMessage.style.display = 'block';
+                    formMessage.style.color = 'var(--primary-color)';
+                    formMessage.innerText = 'تم استلام طلب الحجز بنجاح! سنتواصل معك قريباً لتأكيد الموعد.';
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => formMessage.style.display = 'none', 5000);
+                }, 2000);
+            });
+
+            // 10. Ripple Effect for Buttons
+            const rippleBtns = document.querySelectorAll('.ripple-btn');
+            rippleBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const x = e.clientX - e.target.getBoundingClientRect().left;
+                    const y = e.clientY - e.target.getBoundingClientRect().top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple');
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
